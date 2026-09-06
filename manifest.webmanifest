@@ -1,0 +1,20 @@
+{
+  "name": "L'Astiquomètre — tracker de sessions",
+  "short_name": "Astiquomètre",
+  "description": "Ton tracker de sessions personnel : statistiques, tendances, heatmap, records. 100% privé, données stockées uniquement sur ton appareil.",
+  "id": "astiquometre",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9F8F6",
+  "theme_color": "#F9F8F6",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
