@@ -92,7 +92,8 @@
   }
   .header-in { max-width: 1000px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-  .mark { width: 32px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; background: var(--accent-soft); border-radius: 8px; color: var(--accent); font-weight: 700; font-size: 16px; font-family: var(--serif);}
+  .mark { width: 32px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; background: var(--accent-soft); border-radius: 8px; }
+  .mark svg { width: 22px; height: 22px; display: block; }
   .brand-name { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
   .brand-sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.02em; font-weight: 400; text-transform: uppercase; }
   .header-actions { display: flex; align-items: center; gap: 10px; }
@@ -268,7 +269,8 @@
   footer { margin-top: 50px; text-align: center; color: var(--faint); font-size: 0.8rem; line-height: 1.7; font-weight: 400; }
   footer kbd { background: var(--panel2); border: 1px solid var(--border2); border-radius: 4px; padding: 2px 6px; font-size: 0.7rem; font-family: inherit; color: var(--muted); font-weight: 600; }
   footer .mark-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
-  footer .mark-row .m { width: 22px; height: 22px; background: var(--accent-soft); border-radius: 6px; display: grid; place-items: center; color: var(--accent); font-weight: 700; font-size: 13px; font-family: var(--serif); }
+  footer .mark-row .m { width: 22px; height: 22px; background: var(--accent-soft); border-radius: 6px; display: grid; place-items: center; }
+  footer .mark-row .m svg { width: 14px; height: 14px; display: block; }
 
   #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 
@@ -297,13 +299,15 @@
 <header>
   <div class="header-in">
     <a class="brand" href="#">
-      <span class="mark" aria-hidden="true">A</span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="22" height="22" focusable="false"><path d="M 38.01 34.49 L 54.29 46.12 L 57.75 37.78 Z M 34.49 38.01 L 37.78 57.75 L 46.12 54.29 Z M 29.51 38.01 L 17.88 54.29 L 26.22 57.75 Z M 25.99 34.49 L 6.25 37.78 L 9.71 46.12 Z M 25.99 29.51 L 9.71 17.88 L 6.25 26.22 Z M 29.51 25.99 L 26.22 6.25 L 17.88 9.71 Z M 34.49 25.99 L 46.12 9.71 L 37.78 6.25 Z M 38.01 29.51 L 57.75 26.22 L 54.29 17.88 Z" style="fill:var(--accent)"/></svg></span>
       <span>
         <span class="brand-name">L'Astiquomètre</span><br>
         <span class="brand-sub">Journal personnel</span>
       </span>
     </a>
     <div class="header-actions">
+      <button class="icon-btn square" id="exportHeaderBtn" title="Exporter mes données" aria-label="Exporter">⬇</button>
+      <button class="icon-btn square" id="importHeaderBtn" title="Importer des données" aria-label="Importer">⬆</button>
       <button class="icon-btn square" id="settingsBtn" title="Réglages" aria-label="Réglages">⚙</button>
     </div>
   </div>
@@ -451,7 +455,7 @@
 
   <footer>
     <div class="mark-row">
-      <span class="m">A</span>
+      <span class="m"><svg viewBox="0 0 64 64" width="14" height="14" focusable="false"><path d="M 38.01 34.49 L 54.29 46.12 L 57.75 37.78 Z M 34.49 38.01 L 37.78 57.75 L 46.12 54.29 Z M 29.51 38.01 L 17.88 54.29 L 26.22 57.75 Z M 25.99 34.49 L 6.25 37.78 L 9.71 46.12 Z M 25.99 29.51 L 9.71 17.88 L 6.25 26.22 Z M 29.51 25.99 L 26.22 6.25 L 17.88 9.71 Z M 34.49 25.99 L 46.12 9.71 L 37.78 6.25 Z M 38.01 29.51 L 57.75 26.22 L 54.29 17.88 Z" style="fill:var(--accent)"/></svg></span>
       <strong>L'Astiquomètre</strong>
     </div>
     <kbd>L</kbd> ajouter une session · <kbd>U</kbd> annuler la dernière · <kbd>⚙</kbd> réglages<br>
@@ -1090,7 +1094,7 @@ if(themeSelect){
   themeSelect.addEventListener('change', e => applyTheme(e.target.value));
 }
 
-$('exportBtn').addEventListener('click', ()=>{
+function doExport(){
   const data = JSON.stringify({ app:'astiquometre', version:3, exportedAt:new Date().toISOString(), sessions }, null, 2);
   const blob = new Blob([data], {type:'application/json'});
   const a = document.createElement('a');
@@ -1098,8 +1102,12 @@ $('exportBtn').addEventListener('click', ()=>{
   a.download = 'astiquometre-' + dayKey(new Date()) + '.json';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-});
-$('importBtn').addEventListener('click', ()=>$('importFile').click());
+}
+function doImport(){ $('importFile').click(); }
+$('exportBtn').addEventListener('click', doExport);
+$('importBtn').addEventListener('click', doImport);
+$('exportHeaderBtn').addEventListener('click', doExport);
+$('importHeaderBtn').addEventListener('click', doImport);
 $('importFile').addEventListener('change', e=>{
   const f = e.target.files[0]; if(!f) return;
   const rd = new FileReader();
