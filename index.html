@@ -274,6 +274,41 @@
 
   #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 
+  /* ---------- Wrapped (bêta, dispo jusqu'au 01/01/2027 à 20h00) ---------- */
+  .wrapped-btn {
+    background: var(--accent-grad); color: #fff; border: none;
+    box-shadow: 0 2px 8px rgba(200, 90, 50, 0.35);
+  }
+  .wrapped-btn:hover { color: #fff; filter: brightness(1.07); border-color: transparent; }
+  .wrapped-btn .chrono { font-variant-numeric: tabular-nums; font-size: 0.72rem; font-weight: 600; background: rgba(255,255,255,0.22); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .modal-wrapped { max-width: 560px; max-height: 86vh; overflow-y: auto; }
+  .wrapped-badge { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--accent-grad); padding: 3px 10px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+  .wrapped-hero { background: var(--accent-grad); border-radius: var(--radius); padding: 26px 20px 20px; text-align: center; color: #fff; margin: 14px 0 6px; position: relative; overflow: hidden; }
+  .wrapped-hero::after { content: ''; position: absolute; width: 230px; height: 230px; border-radius: 50%; background: rgba(255,255,255,0.12); top: -100px; right: -70px; }
+  .wrapped-hero .over { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; position: relative; z-index: 1; }
+  .wrapped-hero .big { font-family: var(--serif); font-size: 4.6rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+  .wrapped-hero .cap { font-size: 0.95rem; opacity: 0.92; margin-top: 2px; position: relative; z-index: 1; }
+  .wrapped-hero .time { margin-top: 12px; display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; position: relative; z-index: 1; }
+  .wrapped-sec-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 22px 0 10px; }
+  .wrapped-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wcard { background: var(--panel2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .wcard .k { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .wcard .k .ic { font-size: 0.85rem; margin-right: 3px; }
+  .wcard .v { font-size: 1.25rem; font-weight: 600; font-family: var(--serif); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .wcard .s { font-size: 0.75rem; color: var(--faint); }
+  .wrank { display: flex; flex-direction: column; gap: 8px; }
+  .wrank-row { display: flex; align-items: center; gap: 12px; background: var(--panel2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
+  .wrank-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-grad); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+  .wrank-row .d { flex: 1; font-weight: 600; font-size: 0.95rem; }
+  .wrank-row .c { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wrank-row .c small { color: var(--muted); font-family: var(--sans); font-size: 0.72rem; font-weight: 500; }
+  .wmonths { display: flex; align-items: flex-end; gap: 4px; height: 92px; padding: 8px 2px 0; }
+  .wmonth { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .wmonth .bar { width: 100%; max-width: 22px; background: var(--accent-grad); border-radius: 4px 4px 2px 2px; min-height: 3px; opacity: 0.7; }
+  .wmonth.best .bar { opacity: 1; }
+  .wmonth .ml { font-size: 0.6rem; color: var(--faint); text-transform: uppercase; }
+  .wmonth.best .ml { color: var(--accent); font-weight: 700; }
+
   @media (max-width: 900px) {
     .kpis, .records-grid { grid-template-columns: repeat(2, 1fr); }
     .dist-grid { grid-template-columns: 1fr; }
@@ -282,6 +317,9 @@
     .big-number { font-size: 80px; }
     .chart { height: 160px; }
     .bar-track { height: 120px; }
+    .wrapped-btn .lbl { display: none; }
+    .wrapped-grid { grid-template-columns: 1fr; }
+    .wrapped-btn .chrono { font-size: 0.66rem; padding: 2px 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -306,6 +344,7 @@
       </span>
     </a>
     <div class="header-actions">
+      <button class="icon-btn wrapped-btn" id="wrappedBtn" title="Wrapped de l'année (bêta) — dispo jusqu'au 01/01/2027 à 20h00">🎁 <span class="lbl">Wrapped</span> <span class="chrono" id="wrappedChrono">—</span></button>
       <button class="icon-btn square" id="exportHeaderBtn" title="Exporter mes données" aria-label="Exporter">⬇</button>
       <button class="icon-btn square" id="importHeaderBtn" title="Importer des données" aria-label="Importer">⬆</button>
       <button class="icon-btn square" id="settingsBtn" title="Réglages" aria-label="Réglages">⚙</button>
@@ -501,6 +540,28 @@
     </div>
     <input type="file" id="importFile" accept="application/json" style="display:none">
     <button class="btn btn-ghost" id="closeSettings" style="width:100%;margin-top:14px">Fermer</button>
+  </div>
+</div>
+
+<!-- ============ WRAPPED ============ -->
+<div class="overlay" id="modalWrapped">
+  <div class="modal modal-wrapped">
+    <h3>🎁 Wrapped <span id="wrappedYearTitle">2026</span><span class="wrapped-badge">bêta</span></h3>
+    <p class="sub">Ton année en un coup d'œil. Ce bouton disparaît le <b>1er janv. 2027 à 20h00</b> — il reste <b id="wrappedChronoModal">—</b>.</p>
+    <div class="wrapped-hero">
+      <div class="over">L'Astiquomètre · Wrapped</div>
+      <div class="big" id="wrappedTotal">0</div>
+      <div class="cap" id="wrappedTotalCap">sessions en 2026</div>
+      <div class="time" id="wrappedTimeEst">≈ 0 min d'astiquage estimé</div>
+    </div>
+    <div class="wrapped-sec-title">📊 Ton année mois par mois</div>
+    <div class="wmonths" id="wrappedMonths"></div>
+    <div class="wrapped-sec-title">✨ Tes chiffres clés</div>
+    <div class="wrapped-grid" id="wrappedGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closeWrapped">Fermer</button>
+      <button class="btn btn-primary" id="downloadWrapped" style="flex:1.4">⬇ Télécharger l'image (PNG)</button>
+    </div>
   </div>
 </div>
 
@@ -1144,13 +1205,310 @@ if('serviceWorker' in navigator){
   });
 }
 
+/* ============================== Wrapped (bêta) ============================== */
+/* Le bouton Wrapped n'existe que jusqu'au 1er janvier 2027 à 20h00 (heure locale). */
+const WRAPPED_END = new Date(2027, 0, 1, 20, 0, 0);
+const WRAPPED_YEAR = WRAPPED_END.getFullYear() - 1; // 2026
+const wrappedAvailable = () => new Date() < WRAPPED_END;
+
+function fmtChrono(ms){
+  if(ms <= 0) return 'terminé';
+  const s = Math.floor(ms/1000);
+  const j = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+  return 'J-' + j + ' · ' + pad(h) + ':' + pad(m) + ':' + pad(sec);
+}
+function tickWrapped(){
+  const btn = $('wrappedBtn');
+  if(!wrappedAvailable()){
+    if(btn) btn.hidden = true;
+    closeOverlay('modalWrapped');
+    return;
+  }
+  const txt = fmtChrono(WRAPPED_END - new Date());
+  const c1 = $('wrappedChrono'); if(c1) c1.textContent = txt;
+  const c2 = $('wrappedChronoModal'); if(c2) c2.textContent = txt;
+}
+
+function computeWrapped(){
+  const y = WRAPPED_YEAR;
+  const counts = {};
+  const wd = [0,0,0,0,0,0,0], hr = new Array(24).fill(0);
+  let total = 0;
+  for(const ts of sessions){
+    const d = new Date(ts);
+    if(d.getFullYear() !== y) continue;
+    total++;
+    const k = dayKey(d);
+    counts[k] = (counts[k]||0)+1;
+    wd[d.getDay()]++; hr[d.getHours()]++;
+  }
+  const keys = Object.keys(counts).sort();
+  const activeDays = keys.length;
+
+  // Jours écoulés dans l'année (jusqu'à aujourd'hui si on est dans l'année, sinon année complète)
+  const now = new Date();
+  const isCurYear = now.getFullYear() === y;
+  const yearDays = (y%4===0 && (y%100!==0 || y%400===0)) ? 366 : 365;
+  const daysElapsed = isCurYear
+    ? Math.round((startOfDay(now) - new Date(y,0,1))/86400000) + 1
+    : yearDays;
+
+  // Meilleur jour
+  let rec = 0, recK = null;
+  for(const k of keys) if(counts[k] > rec){ rec = counts[k]; recK = k; }
+
+  // Meilleur mois + meilleure semaine
+  const monthSum = new Map(), weekSum = new Map();
+  for(const k of keys){
+    const dk = keyToDate(k);
+    const mk = y + '-' + pad(dk.getMonth()+1);
+    monthSum.set(mk, (monthSum.get(mk)||0) + counts[k]);
+    const wk = dayKey(mondayOf(dk));
+    weekSum.set(wk, (weekSum.get(wk)||0) + counts[k]);
+  }
+  let bestMonth = 0, bestMonthK = null;
+  for(const [k,v] of monthSum) if(v > bestMonth){ bestMonth = v; bestMonthK = k; }
+  let bestWeek = 0, bestWeekK = null;
+  for(const [k,v] of weekSum) if(v > bestWeek){ bestWeek = v; bestWeekK = k; }
+
+  // Série la plus longue (jours actifs consécutifs) + plus longue pause dans l'année
+  let streak = 0, cur = 0, gap = 0, curGap = 0;
+  const endK = isCurYear ? dayKey(now) : y + '-12-31';
+  let prev = new Date(y, 0, 0); // 31 déc de l'année précédente
+  for(let d = new Date(y,0,1); dayKey(d) <= endK; d.setDate(d.getDate()+1)){
+    const k = dayKey(d);
+    if(counts[k]){ cur++; curGap = 0; if(cur > streak) streak = cur; }
+    else { cur = 0; curGap++; if(dayKey(d) >= (keys[0]||'') && curGap > gap) gap = curGap; }
+    prev = d;
+  }
+
+  // Jour / heure préférés
+  let favWd = 0; for(let i=1;i<7;i++) if(wd[i] > wd[favWd]) favWd = i;
+  let favHr = 0; for(let i=1;i<24;i++) if(hr[i] > hr[favHr]) favHr = i;
+
+  // Médiane par jour actif
+  const dailyVals = keys.map(k => counts[k]).sort((a,b)=>a-b);
+  let median = 0;
+  if(dailyVals.length){
+    const mid = Math.floor(dailyVals.length/2);
+    median = dailyVals.length%2 ? dailyVals[mid] : (dailyVals[mid-1]+dailyVals[mid])/2;
+  }
+
+  // Top 5 jours
+  const top5 = keys.slice().sort((a,b)=>counts[b]-counts[a]).slice(0,5)
+    .map(k => ({ k, c: counts[k] }));
+
+  // Sessions par mois (12 valeurs)
+  const monthly = new Array(12).fill(0);
+  for(const k of keys) monthly[keyToDate(k).getMonth()] += counts[k];
+
+  // Temps estimé : ~5 min par session
+  const estMinutes = total * 5;
+
+  return { y, total, counts, keys, activeDays, daysElapsed, yearDays, rec, recK,
+    bestMonth, bestMonthK, bestWeek, bestWeekK, streak, gap, favWd, favHr, wd, hr, median,
+    top5, monthly, estMinutes };
+}
+
+function renderWrapped(){
+  const w = computeWrapped();
+  $('wrappedYearTitle').textContent = w.y;
+  $('wrappedTotal').textContent = fmtInt(w.total);
+  $('wrappedTotalCap').textContent = 'sessions en ' + w.y;
+  const estH = w.estMinutes / 60;
+  $('wrappedTimeEst').textContent = '≈ ' + (estH >= 1 ? fmt1(estH) + ' h' : Math.round(w.estMinutes) + ' min') + ' d\u2019astiquage estimé';
+
+  // Mois par mois (mini graphique en barres)
+  const maxM = Math.max(1, ...w.monthly);
+  const initials = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  $('wrappedMonths').innerHTML = w.monthly.map((v,i) =>
+    '<div class="wmonth'+(v===maxM && v>0 ? ' best':'')+'" title="'+fmtInt(v)+' sessions"><div class="bar" style="height:'+Math.max(4, Math.round(v/maxM*100))+'%"></div><span class="ml">'+initials[i]+'</span></div>'
+  ).join('');
+
+  // Chiffres clés (cartes avec icônes, style Duolingo / Basic-Fit)
+  const pctYear = w.daysElapsed ? Math.round(w.activeDays / w.daysElapsed * 100) : 0;
+  const cards = [
+    { ic:'🔥', k:'Série la plus longue', v: w.streak ? fmtInt(w.streak) + ' jours' : '—', s:'jours actifs d\u2019affilée' },
+    { ic:'📅', k:'Jours actifs', v: fmtInt(w.activeDays) + ' / ' + fmtInt(w.daysElapsed), s: pctYear + '% de l\u2019année écoulée' },
+    { ic:'🏆', k:'Meilleur jour', v: w.rec ? fmtInt(w.rec) + ' fois' : '—', s: w.recK ? cap(FMT_LONG.format(keyToDate(w.recK))) : '—' },
+    { ic:'📆', k:'Meilleur mois', v: w.bestMonth ? fmtInt(w.bestMonth) + ' sessions' : '—', s: w.bestMonthK ? cap(FMT_ML.format(keyToDate(w.bestMonthK+'-01'))).replace('.','') + ' ' + w.y : '—' },
+    { ic:'⭐', k:'Jour préféré', v: w.total ? cap(FMT_WDL.format(new Date(2024,0,7+w.favWd))) : '—', s: w.total ? fmtInt(w.wd[w.favWd]) + ' sessions (' + Math.round(w.wd[w.favWd]/w.total*100) + '%)' : '—' },
+    { ic:'🕐', k:'Heure favorite', v: w.total ? pad(w.favHr) + 'h' : '—', s: w.total ? fmtInt(w.hr[w.favHr]) + ' sessions' : '—' },
+    { ic:'📈', k:'Moyenne / jour actif', v: w.activeDays ? fmt1(w.total/w.activeDays) : '—', s:'sessions' },
+    { ic:'🌙', k:'Plus longue pause', v: w.gap ? fmtInt(w.gap) + ' jours' : '—', s:'sans session' }
+  ];
+  $('wrappedGrid').innerHTML = cards.map(c =>
+    '<div class="wcard"><span class="k"><span class="ic">'+c.ic+'</span> '+c.k+'</span><span class="v">'+c.v+'</span><span class="s">'+c.s+'</span></div>'
+  ).join('');
+}
+
+function downloadWrapped(){
+  const w = computeWrapped();
+  const W = 1080, H = 1920;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+
+  // Fond dégradé marque (terracotta, comme l'app)
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#B84E28');
+  grad.addColorStop(0.5, '#C85A32');
+  grad.addColorStop(1, '#D88C51');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  // Décor : cercles translucides
+  g.fillStyle = 'rgba(255,255,255,0.07)';
+  g.beginPath(); g.arc(W*0.88, H*0.06, 240, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(W*0.05, H*0.55, 300, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(W*0.95, H*0.92, 260, 0, Math.PI*2); g.fill();
+
+  const rr = (x, y, w, h, r) => {
+    g.beginPath();
+    g.moveTo(x+r, y);
+    g.arcTo(x+w, y, x+w, y+h, r);
+    g.arcTo(x+w, y+h, x, y+h, r);
+    g.arcTo(x, y+h, x, y, r);
+    g.arcTo(x, y, x+w, y, r);
+    g.closePath();
+  };
+
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(255,255,255,0.85)';
+  g.font = '600 30px Inter, sans-serif';
+  g.fillText('L\u2019ASTIQUOMÈTRE', W/2, 96);
+
+  g.fillStyle = '#FFFFFF';
+  g.font = '600 96px Lora, Georgia, serif';
+  g.fillText('WRAPPED ' + w.y, W/2, 250);
+
+  // Gros chiffre (style Duolingo)
+  g.font = '600 330px Lora, Georgia, serif';
+  g.fillText(fmtInt(w.total), W/2, 560);
+  g.font = '500 44px Inter, sans-serif';
+  g.fillStyle = 'rgba(255,255,255,0.92)';
+  g.fillText('sessions en ' + w.y, W/2, 640);
+
+  // Temps estimé
+  const estH = w.estMinutes / 60;
+  g.font = '600 34px Inter, sans-serif';
+  g.fillStyle = 'rgba(255,255,255,0.85)';
+  g.fillText('≈ ' + (estH >= 1 ? fmt1(estH) + ' h' : Math.round(w.estMinutes) + ' min') + ' d\u2019astiquage', W/2, 700);
+
+  // --- Graphique : ton année mois par mois ---
+  g.textAlign = 'left';
+  g.fillStyle = '#FFFFFF';
+  g.font = '700 40px Inter, sans-serif';
+  g.fillText('TON ANNÉE MOIS PAR MOIS', 70, 820);
+
+  const maxM = Math.max(1, ...w.monthly);
+  const chartX = 60, chartW = W - 120;
+  const baseY = 1180, maxBarH = 280;
+  const slot = chartW / 12, barW = 50;
+  const initials = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  g.textAlign = 'center';
+  w.monthly.forEach((v, i) => {
+    const cx = chartX + slot*i + slot/2;
+    const bh = Math.max(6, Math.round(v/maxM*maxBarH));
+    const isBest = v === maxM && v > 0;
+    g.fillStyle = isBest ? '#FFFFFF' : 'rgba(255,255,255,0.45)';
+    rr(cx - barW/2, baseY - bh, barW, bh, 8); g.fill();
+    if(v > 0){
+      g.fillStyle = isBest ? '#FFFFFF' : 'rgba(255,255,255,0.85)';
+      g.font = '600 24px Inter, sans-serif';
+      g.fillText(fmtInt(v), cx, baseY - bh - 12);
+    }
+    g.fillStyle = isBest ? '#FFFFFF' : 'rgba(255,255,255,0.7)';
+    g.font = '600 22px Inter, sans-serif';
+    g.fillText(initials[i], cx, baseY + 34);
+  });
+  g.fillStyle = 'rgba(255,255,255,0.35)';
+  g.fillRect(chartX, baseY, chartW, 3);
+
+  // --- Cartes : meilleur mois + moyenne par jour actif ---
+  const cardY = 1300, cardH = 170;
+  const cardW = (W - 120 - 20) / 2;
+  const avg = w.activeDays ? w.total / w.activeDays : 0;
+  const cards = [
+    ['🏆', w.bestMonth ? fmtInt(w.bestMonth) + ' sessions' : '—', 'meilleur mois' + (w.bestMonthK ? ' — ' + cap(FMT_ML.format(keyToDate(w.bestMonthK+'-01'))).replace('.','') + ' ' + w.y : '')],
+    ['📈', w.activeDays ? fmt1(avg) : '—', 'sessions / jour actif']
+  ];
+  cards.forEach((c, i) => {
+    const x = 60 + i*(cardW+20);
+    g.fillStyle = 'rgba(255,255,255,0.16)';
+    rr(x, cardY, cardW, cardH, 24); g.fill();
+    g.textAlign = 'left';
+    g.fillStyle = '#FFFFFF';
+    g.font = '600 56px Lora, Georgia, serif';
+    g.fillText(c[1], x+30, cardY+76);
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    g.font = '500 28px Inter, sans-serif';
+    g.fillText(c[2], x+30, cardY+120);
+    g.textAlign = 'right';
+    g.font = '60px Inter, sans-serif';
+    g.fillText(c[0], x+cardW-24, cardY+80);
+  });
+
+  // --- Pastilles : plus longue pause + jours actifs ---
+  const pillY = cardY + cardH + 30, pillH = 130;
+  const pills = [
+    ['🌙', w.gap ? fmtInt(w.gap) + ' jours' : '—', 'sans astiquer (record)'],
+    ['📅', fmtInt(w.activeDays) + ' / ' + fmtInt(w.daysElapsed), 'jours actifs']
+  ];
+  pills.forEach((p, i) => {
+    const x = 60 + i*(cardW+20);
+    g.fillStyle = 'rgba(255,255,255,0.92)';
+    rr(x, pillY, cardW, pillH, 24); g.fill();
+    g.textAlign = 'left';
+    g.fillStyle = '#C85A32';
+    g.font = '600 54px Lora, Georgia, serif';
+    g.fillText(p[1], x+30, pillY+62);
+    g.fillStyle = '#8A5A44';
+    g.font = '600 30px Inter, sans-serif';
+    g.fillText(p[2], x+30, pillY+102);
+    g.textAlign = 'right';
+    g.font = '60px Inter, sans-serif';
+    g.fillText(p[0], x+cardW-24, pillY+74);
+  });
+
+  // Ligne bonus : jour préféré / heure favorite
+  if(w.total){
+    g.textAlign = 'center';
+    g.fillStyle = 'rgba(255,255,255,0.9)';
+    g.font = '600 36px Inter, sans-serif';
+    g.fillText('⭐ Jour préféré : ' + cap(FMT_WDL.format(new Date(2024,0,7+w.favWd))) + '  ·  🕐 ' + pad(w.favHr) + 'h', W/2, pillY + pillH + 78);
+  }
+
+  g.fillStyle = 'rgba(255,255,255,0.75)';
+  g.font = '400 26px Inter, sans-serif';
+  g.fillText('astiquomètre · tes données restent 100% privées', W/2, H-56);
+
+  const a = document.createElement('a');
+  a.download = 'astiquometre-wrapped-' + w.y + '.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+  showToast('Wrapped ' + w.y + ' téléchargé ✓');
+}
+
+$('wrappedBtn').addEventListener('click', e=>{
+  if(!wrappedAvailable()) return;
+  renderWrapped();
+  openOverlay('modalWrapped');
+  const r = e.currentTarget.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 70);
+});
+$('closeWrapped').addEventListener('click', ()=>closeOverlay('modalWrapped'));
+$('downloadWrapped').addEventListener('click', downloadWrapped);
+
 /* ============================== Init ============================== */
 (function init(){
   applyTheme(store.get('astiquo_theme', 'light'));
   loadSessions();
   if(!store.persistent) $('storageBanner').classList.add('show');
   renderAll();
+  tickWrapped();
+  setInterval(tickWrapped, 1000);
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a634958a5ca4189e',t:'MTc5NjE1NDI0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a634958a5ca4189e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
